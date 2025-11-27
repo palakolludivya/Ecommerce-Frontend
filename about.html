@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <title>About Us - Exclusive E-Commerce Website</title>
+  <style>
+  /* Hamburger and Mobile Nav */
+  .hamburger {
+    display: none;
+    cursor: pointer;
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    z-index: 1000;
+  }
+
+  .mobile_nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100vh;
+    background-color: #fff;
+    z-index: 999;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    padding-top: 6rem;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+  }
+
+  .mobile_nav.mobile_nav_show {
+    transform: translateX(0);
+  }
+
+  .mobile_nav_list {
+    list-style: none;
+    padding-left: 2rem;
+  }
+
+  .mobile_nav_item {
+    margin-bottom: 2rem;
+  }
+
+  .mobile_nav_link {
+    text-decoration: none;
+    color: #222;
+    font-size: 1.8rem;
+    font-weight: 500;
+  }
+
+  @media(max-width:800px){
+    .nav_list, .nav_items { display: none; }
+    .hamburger { display: block; }
+  }
+
+  /* About Section */
+  .about_section {
+    padding: 60px 0;
+  }
+
+  .about_container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .about_text {
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .about_text h1 {
+    font-size: 3rem;
+    color: #222;
+  }
+
+  .about_text p {
+
+      line-height: 1.6;
+      color: #555;
+    
+    
+  }
+
+  .about_image {
+    flex: 1;
+    text-align: center;
+  }
+
+  .about_image img {
+    max-width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  @media(max-width:768px){
+    .about_container {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .about_image img {
+      height: 300px;
+    }
+
+    .about_text p {
+      font-size: 1rem;         /* still readable on phones */
+      line-height: 1.7;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <div class="top_nav">
+    <div class="container top_nav_container">
+      <div class="top_nav_wrapper">
+        <p class="tap_nav_p">
+          Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!
+        </p>
+        <a href="#" class="top_nav_link">SHOP NOW</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="nav">
+    <div class="container nav_container">
+      <a href="index.html" class="nav_logo">EXCLUSIVE</a>
+      <ul class="nav_list">
+        <li class="nav_item"><a href="index.html" class="nav_link">Home</a></li>
+        <li class="nav_item"><a href="about.html" class="nav_link active">About</a></li>
+        <li class="nav_item"><a href="contact.html" class="nav_link">Contact</a></li>
+        <li class="nav_item"><a href="sign-up.html" class="nav_link">Sign Up</a></li>
+      </ul>
+      <div class="nav_items">
+        <form action="#" class="nav_form">
+          <input type="text" class="nav_input" placeholder="search here...." />
+          <img src="./image/search.png" alt="" class="nav_search" />
+        </form>
+        <img src="./image/heart.png" alt="wishlist" class="nav_heart" />
+        <a href="cart.html">
+          <img src="./image/cart.png" alt="cart" class="nav_cart" />
+        </a>
+      </div>
+
+      <!-- Hamburger Icon -->
+      <div class="hamburger">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" 
+             class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" 
+                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 
+                   5.25h16.5" />
+        </svg>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile_nav">
+    <ul class="mobile_nav_list">
+      <li class="mobile_nav_item"><a href="index.html" class="mobile_nav_link">Home</a></li>
+      <li class="mobile_nav_item"><a href="about.html" class="mobile_nav_link active">About</a></li>
+      <li class="mobile_nav_item"><a href="contact.html" class="mobile_nav_link">Contact</a></li>
+      <li class="mobile_nav_item"><a href="sign-up.html" class="mobile_nav_link">Sign Up</a></li>
+      <li class="mobile_nav_item"><a href="cart.html" class="mobile_nav_link">Cart</a></li>
+    </ul>
+  </nav>
+
+  <!-- About Section -->
+  <section id="about" class="section about_section">
+    <div class="container about_container">
+      <div class="about_text">
+        <h1>About Us</h1>
+        <p>
+          The Exclusive Group is one of India’s leading digital commerce entities and includes group companies 
+          Exclusive, Myntra, Exclusive Wholesale, Exclusive Health+, and Cleartrip.
+        </p>
+        <p>
+          Started in 2007, Exclusive has enabled millions of sellers, merchants, and small businesses to 
+          participate in India's digital commerce revolution. With a registered customer base of more than 
+          500 million, Exclusive's marketplace offers over 150 million products across 80+ categories.
+        </p>
+        <p>
+          Today, there are over 14 lakh sellers on the platform, including Shopsy sellers. With a focus on 
+          empowering and delighting every Indian by delivering value through technology and innovation, 
+          Exclusive has created lakhs of jobs in the ecosystem while empowering generations of entrepreneurs 
+          and MSMEs.
+        </p>
+        <p>
+          Exclusive is known for pioneering services such as Cash on Delivery, No Cost EMI and easy returns, 
+          which are customer-centric innovations that have made online shopping more accessible and affordable 
+          for millions of Indians.
+        </p>
+        <p>
+          In 2024, Exclusive also introduced the Exclusive UPI handle to further enhance its digital payment 
+          offerings for all customers and further India’s digital economy vision.
+        </p>
+      </div>
+
+      <div class="about_image">
+        <img src="./image/about.jpg" alt="About Exclusive" />
+      </div>
+    </div>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    const hamburger = document.querySelector(".hamburger");
+    const mobileNav = document.querySelector(".mobile_nav");
+    const mobileLinks = document.querySelectorAll(".mobile_nav_link");
+
+    // Toggle mobile menu
+    hamburger.addEventListener("click", () => {
+      mobileNav.classList.toggle("mobile_nav_show");
+    });
+
+    // Close menu when clicking a link
+    mobileLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("mobile_nav_show");
+      });
+    });
+  </script>
+
+</body>
+</html>

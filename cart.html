@@ -6,6 +6,131 @@
     <script src="https://unpkg.com/scrollreveal"></script>
     <link rel="stylesheet" href="./css/styles.css" />
     <title>Cart - Exclusive E-Commerce Website</title>
+    <style>
+  /* General Navbar */
+  .nav {
+    width: 100%;
+    height: 8rem;
+    border-bottom: 1px solid #7d8184;
+    position: relative;
+    background-color: #fff;
+  }
+
+  .nav_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 114rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .nav_logo {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #222;
+  }
+
+  .nav_list {
+    display: flex;
+  }
+
+  .nav_item {
+    margin: 0 0.5rem;
+  }
+
+  .nav_link {
+    padding: 0.6rem;
+    color: #222;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* Hamburger Icon */
+  .hamburger {
+    display: none;
+    cursor: pointer;
+  }
+
+  .hamburger svg {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  /* Mobile Navigation */
+  .mobile_nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100vh;
+    background-color: #fff;
+    z-index: 999;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    padding-top: 6rem;
+  }
+
+  .mobile_nav.mobile_nav_show {
+    transform: translateX(0);
+  }
+
+  .mobile_nav_list {
+    list-style: none;
+    padding-left: 2rem;
+  }
+
+  .mobile_nav_item {
+    margin-bottom: 2rem;
+  }
+
+  .mobile_nav_link {
+    text-decoration: none;
+    color: #222;
+    font-size: 1.8rem;
+  }
+
+  /* Responsive Styling */
+  @media (max-width: 800px) {
+    .nav_list {
+      display: none;
+    }
+
+    .hamburger {
+      display: block;
+    }
+  }
+
+  /* Contact / Cart Section Styling */
+  .contact_section,
+  .cart {
+    padding: 60px 0;
+  }
+
+  .container {
+    max-width: 114rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* Optional: style cart table */
+  .cart_header,
+  .cart_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #f5f5f5;
+    margin-bottom: 1rem;
+  }
+
+  .cart_header p,
+  .cart_item p {
+    flex: 1;
+    text-align: center;
+  }
+</style>
+
   </head>
   <body>
     <div class="top_nav">
@@ -22,12 +147,10 @@
       <div class="container nav_container">
         <a href="#" class="nav_logo">EXCLUSIVE</a>
         <ul class="nav_list">
-          <li class="nav_item"><a href="/" class="nav_link">Home</a></li>
-          <li class="nav_item"><a href="#" class="nav_link">About</a></li>
-          <li class="nav_item"><a href="#" class="nav_link">Contact</a></li>
-          <li class="nav_item">
-            <a href="./sign-up.html" class="nav_link">Sign up</a>
-          </li>
+           <li class="nav_item"><a href="index.html" class="nav_link" id="homeLink">Home</a></li>
+            <li class="nav_item"><a href="about.html" class="nav_link">About</a></li>
+           <li class="nav_item"><a href="contact.html" class="nav_link">Contact</a></li>
+           <li class="nav_item"><a href="sign-up.html" class="nav_link">Sign Up</a></li>
         </ul>
         <div class="nav_items">
           <form action="#" class="nav_form">
@@ -38,7 +161,7 @@
             <img src="./image/search.png" alt="" class="nav_search" />
           </form>
           <img src="./image/heart.png" alt="" class="nav_heart" />
-          <a href="/cart.html">
+          <a href="cart.html">
             <img src="./image/cart.png" alt="" class="nav_cart" />
           </a>
         </div>
@@ -60,21 +183,11 @@
     </nav>
     <nav class="mobile_nav mobile_nav_hide">
       <ul class="mobile_nav_list">
-        <li class="mobile_nav_item">
-          <a href="/" class="mobile_nav_link">Home</a>
-        </li>
-        <li class="mobile_nav_item">
-          <a href="#" class="mobile_nav_link">About</a>
-        </li>
-        <li class="mobile_nav_item">
-          <a href="#" class="mobile_nav_link">Contact</a>
-        </li>
-        <li class="mobile_nav_item">
-          <a href="./sign-up.html" class="mobile_nav_link">Sign Up</a>
-        </li>
-        <li class="mobile_nav_item">
-          <a href="/cart.html" class="mobile_nav_link">Cart</a>
-        </li>
+        <li class="mobile_nav_item"><a href="index.html" class="mobile_nav_link">Home</a></li>
+        <li class="mobile_nav_item"><a href="about.html" class="mobile_nav_link">About</a></li>
+        <li class="mobile_nav_item"><a href="contact.html" class="mobile_nav_link">Contact</a></li>
+        <li class="mobile_nav_item"><a href="sign-up.html" class="mobile_nav_link">Sign Up</a></li>
+        <li class="mobile_nav_item"><a href="cart.html" class="mobile_nav_link">Cart</a></li>
       </ul>
     </nav>
 
@@ -138,6 +251,21 @@
         </div>
       </div>
     </footer>
-    <script src="./js/cart.js"></script>
+    
+   
+  <script>
+  const hamburger = document.querySelector(".hamburger");
+  const mobileNav = document.querySelector(".mobile_nav");
+
+  hamburger.addEventListener("click", () => {
+    mobileNav.classList.toggle("mobile_nav_show");
+  });
+
+  document.querySelectorAll(".mobile_nav_link").forEach(link => {
+    link.addEventListener("click", () => {
+      mobileNav.classList.remove("mobile_nav_show");
+    });
+  });
+    </script>
   </body>
 </html>
